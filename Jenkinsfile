@@ -44,9 +44,11 @@ pipeline {
             steps {
                 sh '''
                 kubectl set image deployment/devops-app \
-                devops-app=$IMAGE:$TAG
+                devops-app=$IMAGE:$TAG \
+                  -n devops-project
 
-                kubectl rollout status deployment/devops-app
+                kubectl rollout status deployment/devops-app \
+                  -n devops-project
                 '''
             }
         }
