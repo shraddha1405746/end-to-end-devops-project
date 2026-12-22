@@ -45,10 +45,10 @@ pipeline {
                 sh '''
                 kubectl set image deployment/devops-app \
                 devops-app=$IMAGE:$TAG \
-                  -n devops-project
+                  -n default
 
                 kubectl rollout status deployment/devops-app \
-                  -n devops-project
+                  -n default
                 '''
             }
         }
