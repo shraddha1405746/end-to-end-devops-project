@@ -33,7 +33,7 @@ pipeline {
                     sh '''
                     echo "$DOCKER_PASS" |
                     docker login -u "$DOCKER_USER" --password-stdin
-                    docker push "$DOCKER_USER/devops-app:v1"
+                    docker push $IMAGE:$TAG
                     docker logout
                     '''
                 }
